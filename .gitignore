@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.log
+
+# 运行时生成的链数据与密钥（本机演示自动生成，不入库）
+chain/data/
+chain/config/keys.json
+backend/data/
+frontend/dist/
+
+# 环境变量
+.env
+.env.local

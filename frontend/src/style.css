@@ -1,0 +1,28 @@
+:root {
+  --brand: #0ea5a4;
+  --brand-dark: #0b7a78;
+  --brand-light: #5fc9c7;
+  --bg: #eef5f4;
+  --ink: #16333a;
+}
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+a { text-decoration: none; color: inherit; }
+.page-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 4px 18px rgba(14, 165, 164, 0.08);
+}
+.page-title { font-size: 20px; font-weight: 600; margin: 0 0 16px; color: var(--brand-dark); }
+.muted { color: #7a9393; font-size: 13px; }
+.gradient-header {
+  background: linear-gradient(135deg, #0ea5a4 0%, #0b7a78 100%);
+  color: #fff;
+}

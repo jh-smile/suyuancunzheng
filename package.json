@@ -1,0 +1,30 @@
+{
+  "name": "ftl-tracechain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "自贸港跨境商品溯源与存证联盟链系统 - 自研联盟链 + Node 后端 + Vue3 前端",
+  "workspaces": [
+    "chain",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "gen-keys": "node chain/scripts/generate-keys.js",
+    "ensure-keys": "node chain/scripts/generate-keys.js",
+    "node0": "node chain/src/start.js 0",
+    "node1": "node chain/src/start.js 1",
+    "node2": "node chain/src/start.js 2",
+    "node3": "node chain/src/start.js 3",
+    "chain": "concurrently -k -n n0,n1,n2,n3 -c blue,green,yellow,magenta \"npm:node0\" \"npm:node1\" \"npm:node2\" \"npm:node3\"",
+    "backend": "node backend/src/index.js",
+    "frontend": "npm --prefix frontend run dev",
+    "dev": "concurrently -k -n n0,n1,n2,n3,api,web -c blue,green,yellow,magenta,red,cyan \"npm:node0\" \"npm:node1\" \"npm:node2\" \"npm:node3\" \"npm:backend\" \"npm:frontend\"",
+    "verify": "node chain/scripts/verify.js",
+    "clean": "node scripts/clean.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
